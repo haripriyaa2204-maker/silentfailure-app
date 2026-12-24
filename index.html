@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SilentFailure</title>
+<meta name="claude:search" content="A dark concept website for SilentFailure, an AI investigator for failures that report success. Visitors sweep a lens over healthy-looking records, then investigate and approve recovery of sample anomalies.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06110c;--card:#171717;--em:#3ee59a;--red:#a31c1b;--ink:#eaf5ee;--mute:#94aa9e;--line:#3ee59a2e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.02;letter-spacing:-.02em}
+h1{font-size:clamp(3rem,8vw,6.2rem);font-weight:800}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:12px}
+.wrap{width:min(1120px,100% - 40px);margin:auto}
+nav{display:flex;justify-content:space-between;padding:20px 0}
+a{color:inherit;text-decoration:none}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;min-height:620px}
+p{color:var(--mute);max-width:52ch}
+.hero p{font-size:1.15rem;margin:22px 0 30px}
+button,.btn{font:600 1rem "Instrument Sans",system-ui,sans-serif;padding:12px 22px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:.2s}
+button:hover,.btn:hover{border-color:var(--em);transform:translateY(-2px);box-shadow:0 8px 24px #3ee59a26}
+.go{background:var(--em);color:var(--bg)}
+:focus-visible{outline:2px solid var(--em);outline-offset:3px}
+svg{width:100%;max-width:400px;margin:auto;display:block;overflow:visible}
+#head{transition:transform .25s ease-out}
+.eye{fill:var(--em);filter:drop-shadow(0 0 8px var(--em));transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.beam{animation:scan 4s ease-in-out infinite alternate}
+.bit{fill:var(--em);animation:float 6s ease-in-out infinite alternate}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes scan{to{transform:translateY(270px)}}
+@keyframes float{to{transform:translateY(-22px)}}
+section{padding:72px 0}
+.lens{position:relative;margin-top:28px;border:1px solid var(--line);border-radius:18px;overflow:hidden;touch-action:pan-y;cursor:crosshair;--x:72%;--y:50%}
+.layer{padding:28px;background:var(--card)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff14}
+.row span:last-child{text-align:right;color:var(--em)}
+.truth{position:absolute;inset:0;background:#210b0b;clip-path:circle(120px at var(--x) var(--y))}
+.truth span:last-child{color:#ff8f8a}
+.console{display:grid;grid-template-columns:320px 1fr;gap:18px;margin-top:28px}
+.list{display:flex;flex-direction:column;gap:10px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{padding:5px 12px;font-size:.85rem}
+input{width:100%;padding:11px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit}
+button[aria-pressed=true]{border-color:var(--em);background:#3ee59a1a}
+.item{text-align:left;background:var(--card)}
+.item small{display:block;color:var(--mute);font-weight:400}
+.crit{border-left:4px solid var(--red)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;min-width:0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.cmp div{padding:14px;border:1px solid var(--line);border-radius:10px}
+.cmp div+div{border-color:var(--red)}
+ol{list-style:none;padding:0;margin:20px 0}
+li{border-left:2px solid var(--em);padding:0 0 14px 16px;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateX(-10px)}}
+footer{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;padding:48px 0;color:var(--mute);border-top:1px solid var(--line)}
+footer a{display:block;padding:3px 0}
+body{background:radial-gradient(ellipse 80% 600px at 75% 0,#0f3322,transparent),linear-gradient(#3ee59a09 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,#3ee59a09 1px,transparent 1px) 0 0/48px 100%,var(--bg)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;align-items:center;gap:16px;background:#06110ce6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0}
+.logo{font:800 1.25rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink)}
+.links{display:flex;gap:26px;color:var(--mute)}.links a:hover{color:var(--em)}
+section{scroll-margin-top:60px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+article{background:linear-gradient(150deg,#1d1f1e,var(--card));border:1px solid var(--line);border-radius:16px;padding:24px}
+article h3{margin-bottom:8px}
+.wide{grid-column:span 2;grid-row:span 2}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:28px}
+.steps div{border-top:2px solid var(--em);padding-top:16px}
+.steps b{display:block;color:var(--em);font-size:2rem}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600}
+.cta{text-align:center;background:#0c2419;border:1px solid var(--line);border-radius:24px;padding:64px 24px;margin-bottom:64px}.cta p{margin:0 auto 24px}
+[hidden]{display:none!important}
+#app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{display:flex;flex-direction:column;gap:6px;padding:24px 14px;background:var(--card);border-right:1px solid var(--line)}
+aside .logo{margin-bottom:18px}aside a{padding:9px 12px;border-radius:8px}aside a:hover,aside [aria-current]{background:#3ee59a1a;color:var(--em)}
+main{padding:28px;min-width:0}.view h2{margin:8px 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}.kpis b{display:block;font-size:2.6rem;color:var(--em)}
+.bar{display:flex;align-items:center;gap:10px;margin-top:14px}.bar span{width:140px;flex:none;font-size:.9rem}.bar i{height:14px;background:var(--em);border-radius:4px;transition:width .5s}
+@media(max-width:760px){#app{grid-template-columns:1fr;align-content:start}aside{flex-direction:row;flex-wrap:wrap}aside .logo{width:100%;margin:0}}
+#login{display:none;position:fixed;inset:0;z-index:20;overflow:auto;padding:24px 16px;background:radial-gradient(circle at 50% 40%,#11402a,var(--bg) 65%)}
+#login:target{display:flex}
+#login::before{content:"";position:fixed;left:0;right:0;top:0;height:2px;background:var(--em);opacity:.4;animation:sweep 6s ease-in-out infinite alternate}
+@keyframes sweep{to{transform:translateY(100vh)}}
+.auth{margin:auto;width:min(420px,100%);display:flex;flex-direction:column;gap:10px;background:#171717e6;box-shadow:0 0 60px #3ee59a1f}
+.auth input:focus{border-color:var(--em);box-shadow:0 0 0 3px #3ee59a33}
+.auth input[aria-invalid=true]{border-color:var(--red)}
+#show{align-self:flex-end;padding:4px 10px;font-size:.85rem}
+@media(max-width:760px){.links{display:none}.grid,.steps,footer{grid-template-columns:1fr}.wide{grid-column:auto;grid-row:auto}}
+@media(max-width:760px){.hero,.console{grid-template-columns:1fr}.hero{padding:30px 0}.row,.cmp{grid-template-columns:1fr}.row span:last-child{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#app{background:radial-gradient(circle at 80% 0,#12442b80,transparent 45%),radial-gradient(circle at 30% 100%,#12442b60,transparent 45%)}
+.view{animation:in .4s}.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:22px}
+.live,.log{color:var(--mute);font-size:.85rem}.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--em);margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #3ee59a22}}
+.kpis article:last-child{background:var(--em);color:var(--bg)}.kpis article:last-child b{color:var(--bg)}
+.scan{position:relative;overflow:hidden}.scan::after{content:"";position:absolute;top:0;bottom:0;left:0;width:90px;pointer-events:none;background:linear-gradient(90deg,transparent,#3ee59a18,transparent);transform:translateX(-100px);animation:pass 5s linear infinite}
+@keyframes pass{to{transform:translateX(1400px)}}
+.flow{display:flex;align-items:center;gap:8px;margin:18px 0}.flow div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:center}.flow b{display:block;font-size:1.6rem}
+.flow i{flex:1;height:4px;background:repeating-linear-gradient(90deg,var(--em) 0 8px,transparent 8px 24px);animation:run 1s linear infinite}@keyframes run{to{background-position:24px 0}}
+.bar i{animation:grow 1s}@keyframes grow{from{width:0}}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}.duo,.kpis+.panel{margin-bottom:0}
+.donut{display:flex;gap:24px;align-items:center;margin-top:16px}.donut div{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;animation:spin 1s}.donut span{width:100px;height:100px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:2rem}
+@keyframes spin{from{transform:rotate(-180deg);opacity:0}}
+#feed p{animation:in .5s backwards;padding:5px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.table{overflow-x:auto;padding:8px 20px;margin-top:14px}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:14px 8px;border-bottom:1px solid var(--line)}tr{animation:in .4s backwards}tr:hover{background:#3ee59a0d}td.bar{display:table-cell;width:40%}td.bar i{display:block}
+.filters{margin-top:10px}.dot{font-style:normal}.dot::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#e0a93a}.dot.high::before{background:var(--red);animation:alarm 1.6s infinite}@keyframes alarm{50%{box-shadow:0 0 0 6px #a31c1b44}}
+.work{display:grid;grid-template-columns:260px 1fr;gap:18px;margin-top:12px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:20px 0;font-size:.85rem}.stages span{border-top:3px solid #ffffff22;padding-top:6px;transition:.5s}.stages .done{border-color:var(--em);color:var(--em)}
+.report{margin-top:20px;animation:in .5s}.report h3{margin:16px 0 6px}.report ul{padding-left:18px}.report li{border:0;padding:0}.log{margin-top:24px}
+.busy{margin-top:20px;color:var(--em);animation:pulse 1s infinite}
+@media(max-width:860px){.work{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><strong class="logo">SilentFailure</strong><div class="links"><a href="#catches">What it catches</a><a href="#how">How it works</a><a href="#safety">Safeguards</a><a href="#faq">FAQ</a></div><a class="btn" href="#login">Sign in</a></nav>
+<header class="hero">
+<div>
+<h1>It said success. It lied.</h1>
+<p>SilentFailure finds the failures that never raise an alarm, traces their cause and waits for your approval before fixing them.</p>
+<a class="btn go" href="#login">Investigate a failure</a>
+</div>
+<svg viewBox="0 0 320 340" role="img" aria-label="Silver investigator robot with glowing green eyes">
+<defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f7f6"/><stop offset=".5" stop-color="#8d9c96"/><stop offset="1" stop-color="#35423d"/></linearGradient></defs>
+<circle class="bit" cx="20" cy="80" r="4"/><rect class="bit" x="290" y="120" width="10" height="10" style="animation-delay:-3s"/><circle class="bit" cx="280" cy="290" r="3" style="animation-delay:-1s"/>
+<path d="M50 340q10-70 80-78h60q70 8 80 78z" fill="url(#s)"/>
+<rect x="138" y="232" width="44" height="36" fill="#35423d"/>
+<g id="head">
+<path d="M160 20v30" stroke="#8d9c96" stroke-width="5"/><circle class="bit" cx="160" cy="20" r="8"/>
+<rect x="42" y="120" width="24" height="60" rx="10" fill="#54625c"/><rect x="254" y="120" width="24" height="60" rx="10" fill="#54625c"/>
+<rect x="60" y="48" width="200" height="196" rx="84" fill="url(#s)"/>
+<rect x="78" y="106" width="164" height="84" rx="42" fill="#06110c"/>
+<rect class="eye" x="105" y="135" width="34" height="24" rx="12"/><rect class="eye" x="181" y="135" width="34" height="24" rx="12"/>
+<path d="M132 216h56" stroke="#35423d" stroke-width="6" stroke-linecap="round"/>
+</g>
+<rect class="beam" x="10" y="40" width="300" height="2" fill="#3ee59a" opacity=".7"/>
+</svg>
+</header>
+
+<section id="catches">
+<h2>Failures that look like success</h2>
+<p>No crash, no red alert. The damage sits in the gap between what a system reports and what actually happened.</p>
+<div class="grid">
+<article class="wide"><h3>Records that disagree</h3><p>Money is captured but no order exists. An order ships while stock stays the same. Each system looks fine on its own, so the two have to be compared.</p><div class="cmp"><div>Payments<br><strong>Captured</strong></div><div>Orders<br><strong>Not found</strong></div></div></article>
+<article><h3>Empty outputs</h3><p>A job finishes on time and writes a file with headers and nothing else.</p></article>
+<article><h3>Lost events</h3><p>A message is published, but no service ever picks it up.</p></article>
+<article><h3>Stale data</h3><p>A dashboard loads quickly and shows values that stopped updating.</p></article>
+<article><h3>Partial writes</h3><p>A multi-step task stops halfway and still returns a success response.</p></article>
+</div>
+</section>
+
+<section id="how">
+<h2>From quiet symptom to verified fix</h2>
+<div class="steps">
+<div><b>1</b><h3>Detect</h3><p>Compare reported status with the underlying records.</p></div>
+<div><b>2</b><h3>Investigate</h3><p>Gather evidence and trace the mismatch to its cause.</p></div>
+<div><b>3</b><h3>Approve</h3><p>A person reads the proposed fix, then accepts or rejects it.</p></div>
+<div><b>4</b><h3>Verify</h3><p>Check the records again to confirm they now agree.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Look underneath the green</h2>
+<p>Move your pointer or drag across the report. The status page says one thing; the records say another.</p>
+<div class="lens" id="lens">
+<div class="layer">
+<div class="row"><span>Payment service</span><span>200 OK</span></div>
+<div class="row"><span>Order service</span><span>200 OK</span></div>
+<div class="row"><span>Nightly export</span><span>Completed</span></div>
+</div>
+<div class="layer truth" aria-label="Hidden mismatches">
+<div class="row"><span>Payment service</span><span>Charged, no order created</span></div>
+<div class="row"><span>Order service</span><span>Stock not reduced</span></div>
+<div class="row"><span>Nightly export</span><span>File written with 0 rows</span></div>
+</div>
+</div>
+</section>
+
+<section id="safety">
+<h2>You stay in control</h2>
+<p>An investigator should explain itself before it changes anything.</p>
+<div class="grid">
+<article><h3>Approval first</h3><p>Proposed fixes wait for a person to decide.</p></article>
+<article><h3>Evidence attached</h3><p>Every root cause comes with the records behind it.</p></article>
+<article><h3>Checked afterwards</h3><p>A fix counts only once reported and actual values match.</p></article>
+</div>
+</section>
+
+<section id="faq">
+<h2>Common questions</h2>
+<details open><summary>What is a silent failure?</summary><p>An operation that reports success while producing a wrong, missing or incomplete result.</p></details>
+<details><summary>How is this different from uptime monitoring?</summary><p>Uptime checks ask whether a service responds. SilentFailure asks whether the result is right.</p></details>
+<details><summary>Does it fix problems by itself?</summary><p>No. In this design, every recovery waits for human approval.</p></details>
+
+</section>
+
+<section class="cta">
+<h2>Don’t trust the green light</h2>
+<p>Walk through an investigation from symptom to verified fix.</p>
+<a class="btn go" href="#login">Investigate a failure</a>
+</section>
+<footer><div><strong class="logo">SilentFailure</strong><p>An investigator for the failures nobody hears.</p></div><div><a href="#catches">What it catches</a><a href="#how">How it works</a></div><div><a href="#login">Demo</a><a href="#faq">FAQ</a></div></footer>
+</div>
+<div id="app" hidden>
+<aside><strong class="logo">SilentFailure</strong>
+<a href="#dashboard">Dashboard</a><a href="#anomalies">Anomalies</a><a href="#investigation">Investigation</a><a href="#reconciliation">Reconciliation</a><a href="#home">Log out</a></aside>
+<main>
+<div class="top"><h2 id="title"></h2><span class="live">Connected to your server</span></div>
+<div class="view" id="v-dashboard"><p>Import records (JSON): <input type="file" id="file" accept=".json"></p><div class="kpis" id="kpis"></div>
+<div class="panel scan"><h3>Order flow</h3><div class="flow"><div>Orders<b>8</b></div><i></i><div>Payments<b>9</b></div><i></i><div>Deliveries<b>8</b></div></div><div id="bars"></div></div>
+<div class="duo"><div class="panel"><h3>Open failures by severity</h3><div class="donut" id="donut"></div></div><div class="panel"><h3>Activity</h3><div id="feed"></div></div></div></div>
+<div class="view" id="v-anomalies"><input id="q" type="search" placeholder="Search by failure or order" aria-label="Search anomalies"><div class="filters" id="filters"></div><div class="panel table" id="rows"></div></div>
+<div class="view" id="v-investigation"><p id="pending"></p><div class="work"><div class="list" id="items"></div><div class="panel scan" id="panel" aria-live="polite"></div></div></div>
+<div class="view" id="v-reconciliation"><div class="panel table" id="recon"></div></div>
+</main></div>
+<div id="login" role="dialog" aria-labelledby="lt">
+<div class="panel auth">
+<a class="logo" href="#home">SilentFailure</a>
+<h2 id="lt">Sign in</h2>
+<p>Sign in with your administrator account.</p>
+<label for="em">Email</label><input id="em" type="email" placeholder="you@example.com" autocomplete="off">
+<label for="pw">Password</label><input id="pw" type="password" placeholder="Your password" autocomplete="current-password">
+<button id="show" type="button">Show password</button>
+<p id="msg" role="status"></p>
+<button id="sign" class="go" type="button">Sign in</button>
+<a href="#home">Back to the website</a>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id),pages=["dashboard","anomalies","investigation","reconciliation"];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let S={items:[],counts:{},log:[]},sel="",sev="all",ai={};
+async function api(path,body){
+const r=await fetch("/api/"+path,body?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}:{});
+const j=await r.json();
+if(!r.ok){if(r.status==401&&path!="login")location.hash="login";throw Error(j.error)}
+return j;
+}
+const open=()=>S.items.filter(a=>a.status!="Verified");
+const dot=v=>`<em class="dot ${v}">${v}</em>`;
+function dashboard(){
+const c=S.counts,o=open(),h=o.filter(a=>a.severity=="high").length,max=Math.max(c.orders,c.payments,c.deliveries,1);
+$("kpis").innerHTML=[["Orders placed",c.orders],["Delivery records",c.deliveries],["Open failures",o.length]].map(([t,v])=>`<article><b>${v}</b>${t}</article>`).join("");
+document.querySelectorAll(".flow b").forEach((el,i)=>el.textContent=[c.orders,c.payments,c.deliveries][i]);
+$("bars").innerHTML=["orders","payments","deliveries"].map(k=>`<div class="bar"><span>${k}: ${c[k]}</span><i style="width:${c[k]/max*70}%"></i></div>`).join("");
+$("donut").innerHTML=`<div style="background:conic-gradient(${o.length?`var(--red) ${h/o.length*100}%,#e0a93a 0`:"var(--em) 0 100%"})"><span>${o.length}</span></div><p>${h} high<br>${o.length-h} medium</p>`;
+$("feed").innerHTML=S.log.map(l=>`<p>${new Date(l.at).toLocaleString()} ${esc(l.text)}</p>`).join("")||"<p>No activity yet.</p>";
+}
+function anomalies(){
+const q=$("q").value.toLowerCase();
+$("filters").innerHTML=["all","high","medium"].map(x=>`<button aria-pressed="${x==sev}" data-s="${x}">${x}</button>`).join("");
+const h=S.items.filter(a=>(sev=="all"||a.severity==sev)&&(a.type+a.order).toLowerCase().includes(q)).map(a=>`<tr><td>${a.type}</td><td>${esc(a.order)}</td><td>${dot(a.severity)}</td><td>${a.status}</td><td><button data-k="${esc(a.key)}">Investigate</button></td></tr>`).join("");
+$("rows").innerHTML=h?`<table><tr><th>Failure</th><th>Order</th><th>Severity</th><th>Status</th><th></th></tr>${h}</table>`:"<p>No failures match.</p>";
+}
+function investigation(){
+$("pending").textContent=`${open().length} failures pending`;
+const a=S.items.find(x=>x.key==sel)||S.items[0];
+$("items").innerHTML=S.items.map(x=>`<button class="item" aria-pressed="${x==a}" data-k="${esc(x.key)}">${x.type}<small>${esc(x.order)}, ${x.status}</small></button>`).join("");
+if(!a){$("panel").innerHTML="<p>No failures detected.</p>";return}
+sel=a.key;const n={Detected:0,Approved:1,Verified:2}[a.status];
+$("panel").innerHTML=`<h3>${a.type}: ${esc(a.order)}</h3><p>${esc(a.detail)}</p><div class="stages" style="grid-template-columns:repeat(3,1fr)">${["Detected","Approved","Verified"].map((t,i)=>`<span class="${i<=n?"done":""}">${t}</span>`).join("")}</div><p>Recommended action: ${a.action}.</p><br>${n==0?'<button class="go" data-do="approve">Approve action</button> ':""}${n<2?'<button data-do="ai">Investigate with AI</button>':""}${n==1?"<p><br>Approved. Make the fix in your source system, then import updated records to verify it.</p>":""}<div class="report" style="white-space:pre-wrap">${esc(ai[a.key]||"")}</div>`;
+}
+function reconciliation(){
+const c={};S.items.forEach(a=>{c[a.type]=c[a.type]||[0,0];c[a.type][0]++;if(a.status=="Verified")c[a.type][1]++});
+$("recon").innerHTML=`<table><tr><th>Failure type</th><th>Count</th><th>Verified</th></tr>${Object.entries(c).map(([t,[n,v]])=>`<tr><td>${t}</td><td>${n}</td><td>${v} of ${n}</td></tr>`).join("")}</table>`;
+}
+const draw={dashboard,anomalies,investigation,reconciliation};
+async function route(){
+let h=location.hash.slice(1);
+if(h=="home"){api("logout",{}).catch(()=>{});S={items:[],counts:{},log:[]};ai={}}
+const inApp=pages.includes(h);
+$("app").hidden=!inApp;document.querySelector(".wrap").hidden=inApp;
+if(!inApp)return;
+pages.forEach(p=>$("v-"+p).hidden=p!=h);
+document.querySelectorAll("aside a").forEach(x=>x.toggleAttribute("aria-current",x.hash=="#"+h));
+$("title").textContent=h=="dashboard"?"Overview":h[0].toUpperCase()+h.slice(1);
+try{S=await api("state");draw[h]()}catch(e){if(location.hash!="#login")alert(e.message)}
+}
+async function signIn(){
+const m=$("msg");m.style.color="var(--em)";m.textContent="Signing in…";
+try{await api("login",{email:$("em").value,password:$("pw").value});$("pw").value=m.textContent="";location.hash="dashboard"}
+catch(e){m.style.color="#ff8f8a";m.textContent=e.message}
+}
+document.addEventListener("click",async ev=>{
+const b=ev.target.closest("button");if(!b)return;
+const{s,k,do:d}=b.dataset;
+if(s){sev=s;anomalies()}
+if(k){sel=k;if(location.hash=="#investigation")investigation();else location.hash="investigation"}
+if(d=="approve"&&confirm("Approve this recovery action?")){try{S=await api("approve",{key:sel});investigation()}catch(e){alert(e.message)}}
+if(d=="ai"){const key=sel;ai[key]="Investigating…";investigation();try{ai[key]=(await api("investigate",{key})).text}catch(e){ai[key]=e.message}investigation()}
+});
+$("file").addEventListener("change",async e=>{
+const f=e.target.files[0];if(!f||!confirm("Replace all current records with this file?"))return;
+try{S=await api("import",JSON.parse(await f.text()));dashboard()}catch(x){alert(x.message)}
+e.target.value="";
+});
+$("q").addEventListener("input",anomalies);
+$("sign").addEventListener("click",signIn);
+$("login").addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.tagName=="INPUT")signIn()});
+$("show").addEventListener("click",()=>{const p=$("pw"),s=p.type=="password";p.type=s?"text":"password";$("show").textContent=s?"Hide password":"Show password"});
+const lens=$("lens");
+lens.addEventListener("pointermove",e=>{const r=lens.getBoundingClientRect();lens.style.setProperty("--x",e.clientX-r.left+"px");lens.style.setProperty("--y",e.clientY-r.top+"px")});
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)addEventListener("pointermove",e=>{$("head").style.transform=`translate(${(e.clientX/innerWidth-.5)*16}px,${(e.clientY/innerHeight-.5)*10}px)`});
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
